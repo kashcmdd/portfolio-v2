@@ -88,6 +88,11 @@ export const writing: WritingEntry[] = [
     href: 'https://kashcmdd.github.io/portfolio/journal/seasonal-theme/',
   },
   {
+    title: 'Your Ladder Needs to Forget',
+    date: 'Sep 2026',
+    href: 'https://kashcmdd.github.io/portfolio/journal/elo-decay/',
+  },
+  {
     title: 'Cutting 59% Off My Portfolio’s JavaScript',
     date: 'Sep 2026',
     href: 'https://kashcmdd.github.io/portfolio/journal/bundle-splitting/',
@@ -96,5 +101,15 @@ export const writing: WritingEntry[] = [
     title: 'SQLite Is Fine Until It Isn’t',
     date: 'Sep 2026',
     href: 'https://kashcmdd.github.io/portfolio/journal/sqlite-postgres/',
+  },
+  {
+    title: 'No Router, No Server, No 404',
+    date: 'Sep 2026',
+    href: 'https://kashcmdd.github.io/portfolio/journal/base-paths/',
+  },
+  {
+    title: 'Markdown Was Never Going to Work Here',
+    date: 'Sep 2026',
+    href: 'https://kashcmdd.github.io/portfolio/journal/content-model/',
   },
 ];
