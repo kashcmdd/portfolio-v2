@@ -20,6 +20,11 @@ export interface ProjectEntry {
   title: string;
   meta: string;
   image: string;
+  /** Intrinsic size of `image`. The page renders them at 592px at most, but the
+   *  browser needs the ratio up front or every shot loads into zero height and
+   *  shoves the rest of the list down as it arrives. */
+  width: number;
+  height: number;
   tint: string;
   href: string;
 }
@@ -30,6 +35,8 @@ export const projects: ProjectEntry[] = [
     title: 'Rainbow Leaderboard',
     meta: 'ELO-ranked ladder · FastAPI + PostgreSQL',
     image: 'images/rainbow-leaderboard.webp',
+    width: 1440,
+    height: 1464,
     tint: '#a91237',
     href: 'https://kashcmdd.github.io/portfolio/projects/rainbow-leaderboard/',
   },
@@ -38,6 +45,8 @@ export const projects: ProjectEntry[] = [
     title: 'ScriptForge',
     meta: 'Controller-script hub · Next.js + SQLite',
     image: 'images/scriptforge-cover.jpg',
+    width: 1600,
+    height: 900,
     tint: '#2f6fed',
     href: 'https://kashcmdd.github.io/portfolio/projects/scriptforge/',
   },
@@ -46,6 +55,8 @@ export const projects: ProjectEntry[] = [
     title: 'Discord Music Bot',
     meta: 'Lavalink pipeline · 25+ commands',
     image: 'images/discord-music-bot-cover.jpg',
+    width: 1600,
+    height: 900,
     tint: '#5b3fd4',
     href: 'https://kashcmdd.github.io/portfolio/projects/discord-music-bot/',
   },
@@ -54,6 +65,8 @@ export const projects: ProjectEntry[] = [
     title: 'Melon',
     meta: 'Maintained community bot · PostgreSQL',
     image: 'images/melon.webp',
+    width: 638,
+    height: 329,
     tint: '#8fd6a0',
     href: 'https://kashcmdd.github.io/portfolio/projects/melon/',
   },
@@ -62,6 +75,8 @@ export const projects: ProjectEntry[] = [
     title: 'KashhCMD Portfolio',
     meta: 'This site’s bigger sibling · React + Vite',
     image: 'images/portfolio-site.webp',
+    width: 1800,
+    height: 1019,
     tint: '#c9b6e8',
     href: 'https://kashcmdd.github.io/portfolio/projects/kashhcmd-portfolio/',
   },
@@ -70,6 +85,8 @@ export const projects: ProjectEntry[] = [
     title: 'Nebula',
     meta: 'Self-hosted bot with 70+ AI tools',
     image: 'images/nebula-cover.jpg',
+    width: 1600,
+    height: 900,
     tint: '#6c5ce7',
     href: 'https://kashcmdd.github.io/portfolio/projects/nebula/',
   },

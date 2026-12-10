@@ -35,6 +35,9 @@
       try {
         if (localStorage.getItem('v2-theme') === 'dark') {
           document.documentElement.dataset.theme = 'dark';
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute('content', '#111113');
         }
       } catch {}
     </script>

@@ -62,6 +62,10 @@ export const App: React.FC = () => {
     } else {
       delete document.documentElement.dataset.theme;
     }
+    // Native chrome (the address bar on mobile) follows the palette too.
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#111113' : '#fcfcfc');
     try {
       localStorage.setItem('v2-theme', theme);
     } catch {
@@ -200,7 +204,7 @@ export const App: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                See all 6
+                See all {projects.length}
               </a>
             </div>
 
@@ -215,7 +219,13 @@ export const App: React.FC = () => {
                     aria-label={`${project.title} — open the case study`}
                   >
                     <span className="work-frame" style={{ background: project.tint }}>
-                      <img src={project.image} alt={`Preview of ${project.title}`} loading="lazy" />
+                      <img
+                        src={project.image}
+                        alt={`Preview of ${project.title}`}
+                        width={project.width}
+                        height={project.height}
+                        loading="lazy"
+                      />
                     </span>
                     <span className="work-caption">
                       <span className="work-name">{project.title}</span>

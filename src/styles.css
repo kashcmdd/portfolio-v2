@@ -28,10 +28,15 @@
 --------------------------------------------------------------------------- */
 
 :root {
+  /* Tells the browser which palette native chrome (scrollbars, form controls)
+     should use, so dark mode does not keep a light scrollbar. */
+  color-scheme: light;
   --bg: #fcfcfc;
   --panel: #ffffff;
   --ink: #202020;
-  --muted: #8d8d8d;
+  /* 4.6:1 on the paper base. #8d8d8d reads better but lands at 3.2:1, which
+     is below AA for the 11–14px meta text it is used on. */
+  --muted: #737373;
   --muted-2: #646464;
   --line: rgba(32, 32, 32, 0.13);
   --line-soft: rgba(32, 32, 32, 0.07);
@@ -46,6 +51,7 @@
 }
 
 [data-theme='dark'] {
+  color-scheme: dark;
   --bg: #111113;
   --panel: #1b1b1f;
   --ink: #f1f1f1;
