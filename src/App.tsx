@@ -36,8 +36,27 @@ const Moon: React.FC = () => (
 
 type Phase = 'intro' | 'reveal' | 'done';
 
+/** Appended to links that open elsewhere, so the change of context is
+ *  announced instead of discovered. */
+const NewTab: React.FC = () => <span className="sr-only"> (opens in a new tab)</span>;
+
 const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * The sequence is worth seeing once. Later loads in the same session open at
+ * the end state, and a deep link skips it too: arriving at #writing should not
+ * start with six seconds of scroll lock.
+ */
+const shouldPlayIntro = () => {
+  if (reducedMotion()) return false;
+  if (window.location.hash) return false;
+  try {
+    return sessionStorage.getItem('v2-intro') !== 'seen';
+  } catch {
+    return true;
+  }
+};
 
 const INTRO_HOLD = 2200;
 const REVEAL_LENGTH = 4400;
@@ -53,7 +72,7 @@ export const App: React.FC = () => {
   // The page is the intro: the signature writes itself, then the copy arrives
   // word by word and the chrome follows. `done` is the ordinary, scrollable
   // state, and reduced-motion visitors start there.
-  const [phase, setPhase] = useState<Phase>(() => (reducedMotion() ? 'done' : 'intro'));
+  const [phase, setPhase] = useState<Phase>(() => (shouldPlayIntro() ? 'intro' : 'done'));
   const [fast, setFast] = useState(false);
 
   useEffect(() => {
@@ -94,6 +113,13 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     document.body.classList.toggle('is-locked', phase !== 'done');
+    if (phase === 'done') {
+      try {
+        sessionStorage.setItem('v2-intro', 'seen');
+      } catch {
+        /* storage blocked; the sequence simply plays again next load */
+      }
+    }
     return () => document.body.classList.remove('is-locked');
   }, [phase]);
 
@@ -116,6 +142,7 @@ export const App: React.FC = () => {
               <a href="#writing">Writing</a>
               <a href={profile.github} target="_blank" rel="noopener noreferrer">
                 GitHub
+                <NewTab />
               </a>
               <button
                 type="button"
@@ -183,6 +210,7 @@ export const App: React.FC = () => {
                     rel="noopener noreferrer"
                   >
                     Rainbow Six ladder
+                    <NewTab />
                   </a>,
                   ', and keep a ',
                   <em key="journal" className="pink">
@@ -214,6 +242,7 @@ export const App: React.FC = () => {
                 rel="noopener noreferrer"
               >
                 See all {projects.length}
+                <NewTab />
               </a>
             </div>
 
@@ -228,11 +257,17 @@ export const App: React.FC = () => {
                     href={project.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${project.title} — open the case study`}
+                    aria-label={`${project.title} — open the case study (opens in a new tab)`}
                   >
                     <span className="work-frame" style={{ background: project.tint }}>
                       <img
                         src={project.image}
+                        srcSet={project.srcSet}
+                        sizes={
+                          project.lead
+                            ? '(max-width: 680px) calc(100vw - 40px), 592px'
+                            : '(max-width: 680px) 84px, 104px'
+                        }
                         alt={`Preview of ${project.title}`}
                         width={project.width}
                         height={project.height}
@@ -262,6 +297,7 @@ export const App: React.FC = () => {
                 rel="noopener noreferrer"
               >
                 Read the journal
+                <NewTab />
               </a>
             </div>
 
@@ -270,6 +306,7 @@ export const App: React.FC = () => {
                 <li key={entry.href} className="writing-item">
                   <a href={entry.href} target="_blank" rel="noopener noreferrer">
                     {entry.title}
+                    <NewTab />
                   </a>
                   <span className="writing-date">{entry.date}</span>
                 </li>
@@ -284,9 +321,11 @@ export const App: React.FC = () => {
             <div className="footer-links">
               <a href={profile.github} target="_blank" rel="noopener noreferrer">
                 github.com/kashcmdd
+                <NewTab />
               </a>
               <a href={`${profile.portfolio}#contact`} target="_blank" rel="noopener noreferrer">
                 say hello
+                <NewTab />
               </a>
             </div>
           </footer>

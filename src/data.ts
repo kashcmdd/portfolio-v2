@@ -30,6 +30,9 @@ export interface ProjectEntry {
    *  shoves the rest of the list down as it arrives. */
   width: number;
   height: number;
+  /** Widths generated from the source at 208/592/1184; the browser picks one
+   *  against the `sizes` the image is given. */
+  srcSet: string;
   tint: string;
   href: string;
 }
@@ -44,7 +47,9 @@ export const projects: ProjectEntry[] = [
     outcome:
       'Turns running a server into a conversation: mention the bot and it reads or changes the server itself, with every action gated on the requester’s own Discord permissions.',
     lead: true,
-    image: 'images/nebula-cover.jpg',
+    image: 'images/nebula-cover-1600.webp',
+    srcSet:
+      'images/nebula-cover-208.webp 208w, images/nebula-cover-592.webp 592w, images/nebula-cover-1184.webp 1184w, images/nebula-cover-1600.webp 1600w',
     width: 1600,
     height: 900,
     tint: '#6c5ce7',
@@ -56,7 +61,9 @@ export const projects: ProjectEntry[] = [
     meta: 'ELO-ranked ladder · FastAPI + PostgreSQL',
     outcome:
       'Replaces ad-hoc spreadsheet ladders with a self-hosted, audited ranking platform a community can run itself.',
-    image: 'images/rainbow-leaderboard.webp',
+    image: 'images/rainbow-leaderboard-1440.webp',
+    srcSet:
+      'images/rainbow-leaderboard-208.webp 208w, images/rainbow-leaderboard-592.webp 592w, images/rainbow-leaderboard-1184.webp 1184w, images/rainbow-leaderboard-1440.webp 1440w',
     width: 1440,
     height: 1464,
     tint: '#a91237',
@@ -68,7 +75,9 @@ export const projects: ProjectEntry[] = [
     meta: 'Controller-script hub · Next.js + SQLite',
     outcome:
       'Turns risky, manual device-script edits into versioned, conflict-safe changes a whole team can make.',
-    image: 'images/scriptforge-cover.jpg',
+    image: 'images/scriptforge-cover-1600.webp',
+    srcSet:
+      'images/scriptforge-cover-208.webp 208w, images/scriptforge-cover-592.webp 592w, images/scriptforge-cover-1184.webp 1184w, images/scriptforge-cover-1600.webp 1600w',
     width: 1600,
     height: 900,
     tint: '#2f6fed',
@@ -80,7 +89,9 @@ export const projects: ProjectEntry[] = [
     meta: 'Lavalink pipeline · 25+ commands',
     outcome:
       'One bot across three streaming sources, configured from a dashboard and deployed with a single Docker command.',
-    image: 'images/discord-music-bot-cover.jpg',
+    image: 'images/discord-music-bot-cover-1600.webp',
+    srcSet:
+      'images/discord-music-bot-cover-208.webp 208w, images/discord-music-bot-cover-592.webp 592w, images/discord-music-bot-cover-1184.webp 1184w, images/discord-music-bot-cover-1600.webp 1600w',
     width: 1600,
     height: 900,
     tint: '#5b3fd4',
@@ -92,7 +103,9 @@ export const projects: ProjectEntry[] = [
     meta: 'Maintained community bot · PostgreSQL',
     outcome:
       'Keeps a large, long-lived community bot maintainable — security fixes and moderation kept current instead of rotting.',
-    image: 'images/melon.webp',
+    image: 'images/melon-638.webp',
+    srcSet:
+      'images/melon-208.webp 208w, images/melon-592.webp 592w, images/melon-638.webp 638w',
     width: 638,
     height: 329,
     tint: '#8fd6a0',
@@ -104,7 +117,9 @@ export const projects: ProjectEntry[] = [
     meta: 'This site’s bigger sibling · React + Vite',
     outcome:
       'Reads as fully crawlable static pages to crawlers and as a native-feeling app to visitors, on a small first-paint budget.',
-    image: 'images/portfolio-site.webp',
+    image: 'images/portfolio-site-1800.webp',
+    srcSet:
+      'images/portfolio-site-208.webp 208w, images/portfolio-site-592.webp 592w, images/portfolio-site-1184.webp 1184w, images/portfolio-site-1800.webp 1800w',
     width: 1800,
     height: 1019,
     tint: '#c9b6e8',
