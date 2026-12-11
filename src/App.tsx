@@ -66,12 +66,19 @@ export const App: React.FC = () => {
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', theme === 'dark' ? '#111113' : '#fcfcfc');
+  }, [theme]);
+
+  // Only an explicit choice is persisted. The first visit follows the OS
+  // preference (set by the inline script before paint), and freezing that
+  // guess would stop the site tracking the system if the visitor changes it.
+  const chooseTheme = (next: 'light' | 'dark') => {
+    setTheme(next);
     try {
-      localStorage.setItem('v2-theme', theme);
+      localStorage.setItem('v2-theme', next);
     } catch {
       /* storage can be blocked; the attribute above still applies for this visit */
     }
-  }, [theme]);
+  };
 
   useEffect(() => {
     if (phase !== 'intro') return;
@@ -113,7 +120,7 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 className="theme-toggle"
-                onClick={() => setTheme((value) => (value === 'dark' ? 'light' : 'dark'))}
+                onClick={() => chooseTheme(theme === 'dark' ? 'light' : 'dark')}
                 aria-label={
                   theme === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme'
                 }
