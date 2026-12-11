@@ -422,10 +422,6 @@ a:hover {
   letter-spacing: -0.01em;
 }
 
-.section-title a {
-  text-decoration: none;
-}
-
 .section-link {
   color: var(--muted);
   font-size: 14px;

@@ -9,10 +9,8 @@
 
 export const profile = {
   name: 'kashhcmd',
-  display: 'KashhCMD',
   github: 'https://github.com/kashcmdd',
   portfolio: 'https://kashcmdd.github.io/portfolio/',
-  discord: 'https://discord.com/users/1415420243836407878',
 };
 
 export interface ProjectEntry {
