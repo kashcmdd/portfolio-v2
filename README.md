@@ -1,9 +1,9 @@
 # portfolio-v2
 
-A second, editorial portfolio: warm paper, a narrow reading column, a
-handwritten signature, and project shots stacked like plates. It is deliberately
-lighter than the main site — React and Vite only, no animation library, no video,
-no glass.
+A second, editorial portfolio: warm paper, a narrow reading column set in
+Newsreader, a handwritten signature, and a project section that puts one plate
+ahead of an index. It is deliberately lighter than the main site — React and
+Vite only, no animation library, no video, no glass.
 
 Published at https://kashcmdd.github.io/portfolio-v2/.
 
@@ -22,9 +22,11 @@ npm run preview
   portfolio (`src/data.ts` here). Project and journal links point at the
   canonical pages there, so this site is a front door, not a second source of
   truth. Update both when a project changes.
-- Fonts are self-hosted: Inter and JetBrains Mono from the main site. The
-  signature is an SVG path generated from Alex Brush (SIL OFL; licence in
-  `public/fonts/`), so the hero needs no script webfont.
+- Fonts are self-hosted and split by job: Newsreader for everything read (the
+  copy, project outcomes, article titles; SIL OFL, licence in `public/fonts/`),
+  Inter for the interface, and JetBrains Mono for dates and tech lists. The
+  signature is an SVG path generated from Alex Brush (also SIL OFL), so the hero
+  needs no script webfont.
 - The flowers are SVG, not a photograph, and they stop moving under
   `prefers-reduced-motion`.
 - The intro is skippable, leaves after five seconds, and does not mount at all

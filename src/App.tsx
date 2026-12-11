@@ -152,28 +152,29 @@ export const App: React.FC = () => {
 
             <div className="copy">
               <Reveal
-                base={350}
+                className="is-lead"
                 atoms={[
                   'I’ve been building for the web for as long as I can remember — starting with ',
-                  <span key="bots" className="phrase">
+                  <em key="bots" className="phrase">
                     Discord bots
-                  </span>,
-                  ' for servers I was in, then the APIs, dashboards and databases behind them. I’m self-taught, and I still learn by shipping.',
+                  </em>,
+                  ' for servers I was in, then the APIs, dashboards and databases behind them.',
                 ]}
               />
+              <Reveal base={700} atoms={['I’m self-taught, and I still learn by shipping.']} />
               <Reveal
                 base={1250}
                 atoms={[
                   'My main project is ',
-                  <span key="nebula" className="phrase">
+                  <em key="nebula" className="phrase">
                     Nebula
-                  </span>,
+                  </em>,
                   ', a self-hosted Discord bot with ',
                   <mark key="tools">70+ tools</mark>,
                   ' that can read and change a live server. Around it I maintain ',
-                  <span key="melon" className="phrase">
+                  <em key="melon" className="phrase">
                     Melon
-                  </span>,
+                  </em>,
                   ', built a ',
                   <a
                     key="ladder"
@@ -196,11 +197,12 @@ export const App: React.FC = () => {
                   'I care about the parts people don’t see: bundle budgets, accessible dialogs, and pages that work with JavaScript switched off.',
                 ]}
               />
-              <Reveal base={3050} atoms={['Here’s some of what I’ve made.']} />
             </div>
           </section>
 
           <section className="section" id="work" aria-labelledby="work-heading">
+            <p className="section-kicker">Here’s some of what I’ve made.</p>
+
             <div className="section-head">
               <h2 id="work-heading" className="section-title">
                 Projects
@@ -217,7 +219,10 @@ export const App: React.FC = () => {
 
             <ul className="work-list">
               {projects.map((project) => (
-                <li key={project.id} className="work-item">
+                <li
+                  key={project.id}
+                  className={`work-item${project.lead ? ' work-item--lead' : ''}`}
+                >
                   <a
                     className="work-link"
                     href={project.href}
@@ -236,6 +241,7 @@ export const App: React.FC = () => {
                     </span>
                     <span className="work-caption">
                       <span className="work-name">{project.title}</span>
+                      <span className="work-outcome">{project.outcome}</span>
                       <span className="work-meta">{project.meta}</span>
                     </span>
                   </a>

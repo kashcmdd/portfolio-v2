@@ -1,8 +1,34 @@
 /* ---------------------------------------------------------------------------
    Type
-   Inter for the page and JetBrains Mono for dates, both self-hosted. The
-   signature is an SVG path, so it needs no webfont at all.
+   Three voices, each with a job. Newsreader sets everything that is read:
+   the greeting, the copy, project outcomes and article titles. Inter is the
+   interface — nav, section headings, captions, buttons. JetBrains Mono holds
+   the dates and tech lists. The signature is an SVG path, so it needs no
+   webfont at all.
+   All three are self-hosted; Newsreader is SIL OFL like Alex Brush.
 --------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/portfolio-v2/fonts/newsreader-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/portfolio-v2/fonts/newsreader-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 @font-face {
   font-family: 'Inter';
@@ -41,13 +67,19 @@
   --line: rgba(32, 32, 32, 0.13);
   --line-soft: rgba(32, 32, 32, 0.07);
   --orange: #ff7a18;
-  --pink: #d63f75;
+  --pink: #cc3a6e;
   --marker: #ffe27a;
   --wash-a: rgba(255, 150, 70, 0.16);
   --wash-b: rgba(255, 185, 115, 0.13);
   --wash-c: rgba(255, 120, 40, 0.1);
   --shadow: rgba(74, 38, 0, 0.18);
   --column: 592px;
+  /* The reading column. Narrower than the plates: 17px Newsreader in 592px
+     runs about 78 characters, and this brings it back to the 65-72 range. */
+  --measure: 542px;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 [data-theme='dark'] {
@@ -82,7 +114,7 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--sans);
   font-size: 14px;
   font-weight: 450;
   line-height: 24px;
@@ -294,18 +326,39 @@ a:hover {
 }
 
 .greeting {
-  margin: 18px 0 26px;
+  margin: 20px 0 30px;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.45;
   color: var(--muted);
 }
 
 .emoji {
   margin-left: 2px;
   font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-style: normal;
+}
+
+.copy {
+  max-width: var(--measure);
 }
 
 .copy p {
-  margin: 0 0 22px;
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.62;
   color: var(--ink);
+}
+
+/* The opening statement, set a size above the rest so the hero has an entry
+   point instead of four paragraphs of equal weight. */
+.copy p.is-lead {
+  margin-bottom: 28px;
+  font-size: 22px;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
 }
 
 .copy a {
@@ -313,14 +366,11 @@ a:hover {
   text-decoration-color: var(--muted);
 }
 
+/* Emphasis is italic, the way a printed page does it. The orange is spent on
+   the flowers and the hover rule instead of on lozenges in the copy. */
 .phrase {
-  display: inline-block;
-  padding: 0 6px;
-  border-radius: 4px;
-  background: var(--orange);
-  color: #fff;
-  line-height: 20px;
-  white-space: nowrap;
+  font-style: italic;
+  font-weight: 500;
 }
 
 .copy mark {
@@ -355,6 +405,16 @@ a:hover {
   margin-bottom: 16px;
 }
 
+/* The sentence that used to close the hero, now opening the work below it. */
+.section-kicker {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .section-title {
   margin: 0;
   font-size: 16px;
@@ -376,15 +436,16 @@ a:hover {
   color: var(--ink);
 }
 
-/* Projects ----------------------------------------------------------------- */
+/* Projects -----------------------------------------------------------------
+   One plate leads, the rest become an index. The lead carries the outcome
+   line at reading size; the rows keep it to two lines and let the tech list
+   sit underneath as a label.
+--------------------------------------------------------------------------- */
 
 .work-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
 }
 
 .work-link {
@@ -395,33 +456,21 @@ a:hover {
 
 .work-frame {
   display: block;
-  padding: 13px;
-  border-radius: 12px;
-  box-shadow: 0 24px 48px -34px var(--shadow);
   overflow: hidden;
+  background: var(--panel);
 }
 
 .work-frame img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 7px;
   transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.work-link:hover img,
-.work-link:focus-visible img {
-  transform: scale(1.012);
 }
 
 .work-caption {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 9px;
-  font-size: 12px;
-  color: var(--muted);
+  flex-direction: column;
+  color: var(--muted-2);
 }
 
 .work-name {
@@ -429,7 +478,113 @@ a:hover {
 }
 
 .work-meta {
-  text-align: right;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* The lead: no inner frame, so the shot reads as a plate on the page. */
+
+.work-item--lead {
+  margin-bottom: 34px;
+}
+
+.work-item--lead .work-frame {
+  border-radius: 14px;
+  box-shadow: 0 30px 60px -42px var(--shadow);
+}
+
+.work-item--lead .work-frame img {
+  border-radius: 14px;
+}
+
+.work-item--lead .work-caption {
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.work-item--lead .work-name {
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.work-item--lead .work-outcome {
+  max-width: 470px;
+  font-family: var(--serif);
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+
+.work-item--lead .work-link:hover img,
+.work-item--lead .work-link:focus-visible img {
+  transform: scale(1.012);
+}
+
+/* The index: small thumb, title, outcome, tech label. */
+
+.work-item:not(.work-item--lead) {
+  border-top: 1px solid var(--line-soft);
+}
+
+.work-item:not(.work-item--lead):last-child {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.work-item:not(.work-item--lead) .work-link {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 16px 0;
+}
+
+.work-item:not(.work-item--lead) .work-frame {
+  flex: 0 0 104px;
+  padding: 5px;
+  border-radius: 9px;
+  box-shadow: 0 16px 30px -26px var(--shadow);
+}
+
+.work-item:not(.work-item--lead) .work-frame img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.work-item:not(.work-item--lead) .work-caption {
+  gap: 4px;
+  padding-top: 2px;
+}
+
+.work-item:not(.work-item--lead) .work-name {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  line-height: 1.3;
+}
+
+.work-item:not(.work-item--lead) .work-outcome {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.work-item:not(.work-item--lead) .work-meta {
+  margin-top: 3px;
+}
+
+.work-item:not(.work-item--lead) .work-link:hover .work-name,
+.work-item:not(.work-item--lead) .work-link:focus-visible .work-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--orange);
 }
 
 /* Writing ------------------------------------------------------------------ */
@@ -451,6 +606,9 @@ a:hover {
 }
 
 .writing-item a {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.35;
   color: var(--ink);
   text-decoration: none;
 }
@@ -460,7 +618,7 @@ a:hover {
 }
 
 .writing-date {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -744,23 +902,53 @@ a:hover {
     width: 224px;
   }
 
-  /* At 390px the mid-frame flowers sit behind the copy. Dimming the whole
-     layer keeps the warmth without putting orange under the text. */
-  .petals {
-    filter: opacity(0.6);
+  .greeting {
+    font-size: 17.5px;
+  }
+
+  .copy p {
+    font-size: 16.5px;
+  }
+
+  .copy p.is-lead {
+    font-size: 20.5px;
+  }
+
+  /* Keep the six edge flowers and drop the mid-frame and accent ones: the
+     copy sits directly on top of those, and they are the layers that cost
+     paint time. Cheaper than blurring the whole fixed layer. */
+  .petals .petal:nth-child(n + 7) {
+    display: none;
   }
 
   .section {
     margin-top: 52px;
   }
 
-  .work-frame {
-    padding: 9px;
-    border-radius: 10px;
+  .work-item--lead .work-name {
+    font-size: 20px;
   }
 
-  .work-caption {
-    font-size: 11px;
+  .work-item--lead .work-outcome {
+    font-size: 15.5px;
+  }
+
+  .work-item:not(.work-item--lead) .work-link {
+    gap: 14px;
+    padding: 14px 0;
+  }
+
+  .work-item:not(.work-item--lead) .work-frame {
+    flex-basis: 84px;
+  }
+
+  .work-item:not(.work-item--lead) .work-name {
+    font-size: 15.5px;
+  }
+
+  .work-item:not(.work-item--lead) .work-outcome {
+    font-size: 13px;
+    -webkit-line-clamp: 3;
   }
 
   .footer {
