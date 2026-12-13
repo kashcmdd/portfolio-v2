@@ -154,6 +154,8 @@ try {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(URL);
+    // React has to mount before there is anything to focus.
+    await page.waitForSelector('.shell[data-phase="intro"]', { timeout: 10000 });
     await page.keyboard.press('Tab');
     const first = await page.evaluate(() => document.activeElement.className);
     await page.keyboard.press('Tab');
