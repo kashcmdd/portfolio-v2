@@ -14,7 +14,14 @@ npm install
 npm run dev     # http://localhost:3002
 npm run build
 npm run preview
+npm run check   # build, then parity + browser smoke test
 ```
+
+`npm run check` is what CI runs. The parity step diffs the hand-written
+`<noscript>` block against `src/data.ts`; the smoke step drives the built site
+in Chromium and asserts no axe violations in light, dark and mobile, the intro
+skip rules, reduced motion, the no-JS page, the responsive image choice,
+keyboard order during the intro, and no horizontal overflow at 320px.
 
 ## Notes
 
