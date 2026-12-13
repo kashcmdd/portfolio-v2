@@ -35,16 +35,30 @@ export interface ProjectEntry {
   href: string;
 }
 
-/* Nebula leads: the copy calls it the main project, so the section shows it
-   first and a size larger rather than burying it in the stack. */
+/* The portfolio leads: it is the one project whose result the visitor is
+   already looking at, so the section opens with it and a size larger. */
 export const projects: ProjectEntry[] = [
+  {
+    id: 'kashhcmd-portfolio',
+    title: 'KashhCMD Portfolio',
+    meta: 'This site’s bigger sibling · React + Vite',
+    outcome:
+      'Reads as fully crawlable static pages to crawlers and as a native-feeling app to visitors, on a small first-paint budget.',
+    lead: true,
+    image: 'images/portfolio-site-1800.webp',
+    srcSet:
+      'images/portfolio-site-208.webp 208w, images/portfolio-site-592.webp 592w, images/portfolio-site-1184.webp 1184w, images/portfolio-site-1800.webp 1800w',
+    width: 1800,
+    height: 1019,
+    tint: '#c9b6e8',
+    href: 'https://kashcmdd.github.io/portfolio/projects/kashhcmd-portfolio/',
+  },
   {
     id: 'nebula',
     title: 'Nebula',
     meta: 'Self-hosted bot with 70+ AI tools',
     outcome:
       'Turns running a server into a conversation: mention the bot and it reads or changes the server itself, with every action gated on the requester’s own Discord permissions.',
-    lead: true,
     image: 'images/nebula-cover-1600.webp',
     srcSet:
       'images/nebula-cover-208.webp 208w, images/nebula-cover-592.webp 592w, images/nebula-cover-1184.webp 1184w, images/nebula-cover-1600.webp 1600w',
@@ -108,20 +122,6 @@ export const projects: ProjectEntry[] = [
     height: 329,
     tint: '#8fd6a0',
     href: 'https://kashcmdd.github.io/portfolio/projects/melon/',
-  },
-  {
-    id: 'kashhcmd-portfolio',
-    title: 'KashhCMD Portfolio',
-    meta: 'This site’s bigger sibling · React + Vite',
-    outcome:
-      'Reads as fully crawlable static pages to crawlers and as a native-feeling app to visitors, on a small first-paint budget.',
-    image: 'images/portfolio-site-1800.webp',
-    srcSet:
-      'images/portfolio-site-208.webp 208w, images/portfolio-site-592.webp 592w, images/portfolio-site-1184.webp 1184w, images/portfolio-site-1800.webp 1800w',
-    width: 1800,
-    height: 1019,
-    tint: '#c9b6e8',
-    href: 'https://kashcmdd.github.io/portfolio/projects/kashhcmd-portfolio/',
   },
 ];
 

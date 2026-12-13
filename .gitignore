@@ -2,3 +2,6 @@ node_modules
 dist
 .DS_Store
 *.local
+
+# Screenshots handed over for import; the processed files live in public/images
+incoming
