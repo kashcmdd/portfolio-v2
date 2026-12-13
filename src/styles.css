@@ -87,7 +87,10 @@
   --line-soft: rgba(255, 255, 255, 0.08);
   --orange: #ff8a2a;
   --pink: #ff79a5;
-  --marker: #6a5a1c;
+  /* A translucent gold, not an opaque olive. Opaque had to be dark enough for
+     light text, which turned the highlight into a brown smudge; a translucent
+     band keeps the text legible and still reads as a marker. */
+  --marker: rgba(255, 196, 92, 0.45);
   --wash-a: rgba(255, 138, 42, 0.14);
   --wash-b: rgba(255, 160, 80, 0.1);
   --wash-c: rgba(255, 120, 40, 0.08);
