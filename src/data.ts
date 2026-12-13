@@ -79,7 +79,7 @@ export const projects: ProjectEntry[] = [
     width: 1440,
     height: 1000,
     tint: '#cc166e',
-    href: 'https://kashcmdd.github.io/portfolio/projects/rainbow-leaderboard/',
+    href: 'https://kashcmdd.github.io/portfolio/projects/vantage/',
   },
   {
     id: 'scriptforge',

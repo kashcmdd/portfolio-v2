@@ -202,17 +202,17 @@ export const App: React.FC = () => {
                   <em key="melon" className="phrase">
                     Melon
                   </em>,
-                  ', built a ',
+                  ', built ',
                   <a
                     key="ladder"
-                    href="https://kashcmdd.github.io/portfolio/projects/rainbow-leaderboard/"
+                    href="https://kashcmdd.github.io/portfolio/projects/vantage/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Rainbow Six ladder
+                    Vantage
                     <NewTab />
                   </a>,
-                  ', and keep a ',
+                  ' for Rainbow Six, and keep a ',
                   <em key="journal" className="pink">
                     journal
                   </em>,
