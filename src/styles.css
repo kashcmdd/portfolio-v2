@@ -11,23 +11,17 @@
 @font-face {
   font-family: 'Newsreader';
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400;
   font-display: swap;
-  src: url('/portfolio-v2/fonts/newsreader-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('/portfolio-v2/fonts/newsreader-regular.woff2') format('woff2');
 }
 
 @font-face {
   font-family: 'Newsreader';
   font-style: italic;
-  font-weight: 200 800;
+  font-weight: 400;
   font-display: swap;
-  src: url('/portfolio-v2/fonts/newsreader-italic-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('/portfolio-v2/fonts/newsreader-italic.woff2') format('woff2');
 }
 
 @font-face {
@@ -35,15 +29,15 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url('/portfolio-v2/fonts/inter-normal-latin.woff2') format('woff2');
+  src: url('/portfolio-v2/fonts/inter-variable.woff2') format('woff2');
 }
 
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
-  font-weight: 100 800;
+  font-weight: 400;
   font-display: swap;
-  src: url('/portfolio-v2/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  src: url('/portfolio-v2/fonts/jetbrains-mono-regular.woff2') format('woff2');
 }
 
 /* ---------------------------------------------------------------------------
@@ -366,11 +360,13 @@ a:hover {
   text-decoration-color: var(--muted);
 }
 
-/* Emphasis is italic, the way a printed page does it. The orange is spent on
-   the flowers and the hover rule instead of on lozenges in the copy. */
+/**
+ * Emphasis is italic, the way a printed page does it. Newsreader ships a single
+ * weight, so the emphasis comes from the italic alone. The orange is spent on
+ * the flowers and the hover rule instead of on lozenges in the copy.
+ */
 .phrase {
   font-style: italic;
-  font-weight: 500;
 }
 
 .copy mark {
@@ -1074,4 +1070,159 @@ a:hover {
   font-family: var(--sans);
   font-size: 13px;
   color: var(--muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Print
+   Paper has no dark mode and no fixed layers. Force the light palette, drop
+   anything that repeats per page, and keep a plate with its caption.
+--------------------------------------------------------------------------- */
+
+@media print {
+  :root,
+  [data-theme='dark'] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --ink: #111111;
+    --muted: #555555;
+    --muted-2: #333333;
+    --line: rgba(0, 0, 0, 0.2);
+    --line-soft: rgba(0, 0, 0, 0.1);
+  }
+
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  .petals,
+  body::after,
+  .header,
+  .intro-bar {
+    display: none !important;
+  }
+
+  /* The sequence may not have finished when print is requested. */
+  .shell .word,
+  .shell .section,
+  .shell .footer {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .page {
+    width: auto;
+    /* A4 with 16mm side margins is about 178mm; a 150mm measure keeps the
+       paragraphs near their on-screen line length. */
+    max-width: 150mm;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .section-link {
+    display: none;
+  }
+
+  .copy {
+    max-width: none;
+  }
+
+  .section {
+    margin-top: 28px;
+    scroll-margin-top: 0;
+  }
+
+  .work-item,
+  .writing-item {
+    break-inside: avoid;
+  }
+
+  .work-item--lead .work-frame {
+    box-shadow: none;
+  }
+
+  .work-item--lead .work-frame img,
+  .work-item:not(.work-item--lead) .work-frame img {
+    transform: none !important;
+  }
+
+  /* On paper a link needs somewhere to go. In the copy the URL rides along in
+     parentheses; in the writing index it gets its own line, because a long
+     journal URL wrapped beside the date reads as an accident. */
+  .copy a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-family: var(--sans);
+    font-size: 0.78em;
+    color: #555555;
+    word-break: break-all;
+  }
+
+  .writing-item {
+    position: relative;
+    display: block;
+    padding: 11px 92px 11px 0;
+  }
+
+  .writing-date {
+    position: absolute;
+    top: 11px;
+    right: 0;
+  }
+
+  .writing-item a[href^='http']::after {
+    content: attr(href);
+    display: block;
+    margin-top: 2px;
+    font-family: var(--mono);
+    font-size: 0.7em;
+    color: #555555;
+    word-break: break-all;
+  }
+
+  .footer {
+    margin-top: 32px;
+    padding-bottom: 0;
+  }
+
+  a {
+    color: #111111;
+    text-decoration: underline;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Forced colors
+   Windows High Contrast replaces backgrounds but not SVG fills, so the
+   flowers survive as orange shapes. Drop the decoration and give the plates
+   an edge, since their tint is painted over.
+--------------------------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  .petals,
+  body::after {
+    display: none;
+  }
+
+  .work-frame,
+  .intro-bar,
+  .skip-link {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  /* The marker highlight is a gradient and disappears. */
+  .copy mark {
+    background: none;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+  }
+
+  .phrase,
+  .pink {
+    color: inherit;
+  }
 }

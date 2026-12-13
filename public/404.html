@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Not found — KashhCMD</title>
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/portfolio-v2/favicon.svg" />
+    <!-- Self-contained on purpose: this page is served for paths that never
+         reach the app bundle, so it cannot rely on the hashed CSS or JS. -->
+    <style>
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('/portfolio-v2/fonts/newsreader-regular.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Newsreader';
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url('/portfolio-v2/fonts/newsreader-italic.woff2') format('woff2');
+      }
+      :root {
+        color-scheme: light dark;
+        --bg: #fcfcfc;
+        --ink: #202020;
+        --muted: #737373;
+        --line: rgba(32, 32, 32, 0.13);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111113;
+          --ink: #f1f1f1;
+          --muted: #9b9b9b;
+          --line: rgba(255, 255, 255, 0.14);
+        }
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+      }
+      main {
+        width: min(34rem, calc(100% - 48px));
+        padding: 72px 0;
+      }
+      .name {
+        margin: 0 0 30px;
+        font-size: 30px;
+        font-style: italic;
+      }
+      .code {
+        margin: 0 0 14px;
+        font-family: ui-monospace, 'JetBrains Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      p {
+        margin: 0 0 22px;
+        font-size: 17px;
+        line-height: 1.62;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 34px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        font-size: 15px;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      a:hover {
+        text-decoration-color: #ff7a18;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="name">kashhcmd</p>
+      <p class="code">404 — not here</p>
+      <p>
+        That page doesn’t exist. The work and the writing live on the main site; this one is
+        just the front door.
+      </p>
+      <nav class="links" aria-label="Elsewhere">
+        <a href="/portfolio-v2/">Home</a>
+        <a href="https://kashcmdd.github.io/portfolio/projects/">Projects</a>
+        <a href="https://kashcmdd.github.io/portfolio/journal/">Writing</a>
+        <a href="https://github.com/kashcmdd">GitHub</a>
+      </nav>
+    </main>
+  </body>
+</html>

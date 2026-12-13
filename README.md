@@ -33,11 +33,20 @@ keyboard order during the intro, and no horizontal overflow at 320px.
   and the browser picks one from the `sizes` each slot declares. The full-size
   originals sit beside them as the source for re-exporting.
 - The no-JavaScript version is the `<noscript>` block in `index.html`. It is
-  hand-written, so keep it in step with `src/data.ts`.
-- Fonts are self-hosted and split by job: Newsreader for everything read (the
-  copy, project outcomes, article titles; SIL OFL, licence in `public/fonts/`),
-  Inter for the interface, and JetBrains Mono for dates and tech lists. The
-  signature is an SVG path generated from Alex Brush (also SIL OFL), so the hero
+  hand-written, so keep it in step with `src/data.ts`; `npm run check` fails
+  when the two drift.
+- The last two blocks in `styles.css` cover print and forced colors. Print
+  forces the light palette (paper has no dark mode), drops the fixed layers and
+  prints link URLs; forced colors drops the flowers, whose SVG fills the system
+  palette does not override.
+- `public/404.html` is self-contained — Pages serves it for unknown paths, and
+  those never load the app bundle.
+- Fonts are self-hosted, subset to Latin plus the punctuation the copy uses, and
+  split by job: Newsreader for everything read (regular and italic, both a
+  single 400 weight, so emphasis is the italic alone), Inter variable for the
+  interface, and JetBrains Mono for dates and tech lists. 100 kB in total,
+  down from 197 kB when all four were variable. The signature is an SVG path
+  generated from Alex Brush (SIL OFL; licences in `public/fonts/`), so the hero
   needs no script webfont.
 - The flowers are SVG, not a photograph, and they stop moving under
   `prefers-reduced-motion`.
