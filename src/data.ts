@@ -68,14 +68,14 @@ export const projects: ProjectEntry[] = [
     href: 'https://kashcmdd.github.io/portfolio/projects/nebula/',
   },
   {
-    id: 'rainbow-leaderboard',
-    title: 'Rainbow Leaderboard',
+    id: 'vantage',
+    title: 'Vantage',
     meta: 'ELO-ranked ladder · FastAPI + PostgreSQL',
     outcome:
       'Replaces ad-hoc spreadsheet ladders with a self-hosted, audited ranking platform a community can run itself.',
-    image: 'images/rainbow-leaderboard-1440.webp',
+    image: 'images/vantage-1440.webp',
     srcSet:
-      'images/rainbow-leaderboard-208.webp 208w, images/rainbow-leaderboard-592.webp 592w, images/rainbow-leaderboard-1184.webp 1184w, images/rainbow-leaderboard-1440.webp 1440w',
+      'images/vantage-208.webp 208w, images/vantage-592.webp 592w, images/vantage-1184.webp 1184w, images/vantage-1440.webp 1440w',
     width: 1440,
     height: 1000,
     tint: '#cc166e',
