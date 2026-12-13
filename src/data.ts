@@ -77,8 +77,8 @@ export const projects: ProjectEntry[] = [
     srcSet:
       'images/rainbow-leaderboard-208.webp 208w, images/rainbow-leaderboard-592.webp 592w, images/rainbow-leaderboard-1184.webp 1184w, images/rainbow-leaderboard-1440.webp 1440w',
     width: 1440,
-    height: 1464,
-    tint: '#a91237',
+    height: 1000,
+    tint: '#cc166e',
     href: 'https://kashcmdd.github.io/portfolio/projects/rainbow-leaderboard/',
   },
   {
