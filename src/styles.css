@@ -965,6 +965,11 @@ a:hover {
     animation: none;
   }
 
+  /* The layer's own entrance animation is separate from each flower's drift. */
+  .petals {
+    animation: none;
+  }
+
   .work-frame img,
   .word,
   .header,
@@ -1012,8 +1017,10 @@ a:hover {
 }
 
 .noscript-name {
+  margin: 0 0 18px;
   font-size: 30px;
   line-height: 1.1;
+  font-weight: 400;
   font-style: italic;
 }
 

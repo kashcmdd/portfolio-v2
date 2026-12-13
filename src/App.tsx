@@ -257,7 +257,6 @@ export const App: React.FC = () => {
                     href={project.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${project.title} — open the case study (opens in a new tab)`}
                   >
                     <span className="work-frame" style={{ background: project.tint }}>
                       <img
@@ -275,9 +274,11 @@ export const App: React.FC = () => {
                       />
                     </span>
                     <span className="work-caption">
+                      <span className="sr-only">Case study: </span>
                       <span className="work-name">{project.title}</span>
                       <span className="work-outcome">{project.outcome}</span>
                       <span className="work-meta">{project.meta}</span>
+                      <NewTab />
                     </span>
                   </a>
                 </li>
