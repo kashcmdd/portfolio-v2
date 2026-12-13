@@ -229,7 +229,7 @@ export const App: React.FC = () => {
           </section>
 
           <section className="section" id="work" aria-labelledby="work-heading">
-            <p className="section-kicker">Here’s some of what I’ve made.</p>
+            <p className="section-kicker">Here’s some of what I’ve made — starting here.</p>
 
             <div className="section-head">
               <h2 id="work-heading" className="section-title">
