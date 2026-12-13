@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "check": "npm run build && npm run check:parity && npm run check:smoke",
     "check:parity": "node scripts/parity.mjs",
-    "check:smoke": "node scripts/smoke.mjs"
+    "check:smoke": "node scripts/smoke.mjs",
+    "og": "node scripts/og.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
